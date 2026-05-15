@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import type { ChangeEvent } from "react"
 import { useNavigate, useParams } from "react-router-dom"
+import { toast } from "react-toastify"
 
 import type Categoria from "../../../models/Categoria"
 import { atualizar, cadastrar, consultar } from "../../../services/Service"
@@ -39,17 +40,17 @@ function FormularioCategoria() {
         try {
             if (id !== undefined) {
                 await atualizar(`/categorias/${id}`, categoria, setCategoria)
-                alert('Categoria atualizada com sucesso!')
+                toast.success('Categoria atualizada com sucesso!')
             } else {
                 await cadastrar('/categorias', categoria, setCategoria)
-                alert('Categoria cadastrada com sucesso!')
+                toast.success('Categoria cadastrada com sucesso!')
             }
 
             navigate('/categorias')
 
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
         } catch (error) {
-            alert('Erro ao salvar categoria')
+            toast.error('Erro ao salvar categoria!')
         }
     }
 

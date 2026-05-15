@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { useNavigate, useParams } from "react-router-dom"
+import { toast } from "react-toastify"
 
 import type Categoria from "../../../models/Categoria"
 import { consultar, deletar } from "../../../services/Service"
@@ -26,13 +27,20 @@ function DeletarCategoria() {
     }, [id])
 
     async function deletarCategoria() {
+
         try {
+
             await deletar(`/categorias/${id}`)
-            alert('Categoria apagada com sucesso!')
+
+            toast.success('Categoria apagada com sucesso!')
+
             navigate('/categorias')
+
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
         } catch (error) {
-            alert('Erro ao deletar categoria')
+
+            toast.error('Erro ao deletar categoria!')
+
         }
     }
 
