@@ -1,22 +1,30 @@
+import { Link } from "react-router-dom"
+
 function Navbar() {
   return (
     <div className="w-full bg-[#5086c1] text-white flex justify-center py-4 shadow-md">
 
       <div className="container flex justify-between text-lg px-8">
 
-        <h1 className="text-3xl font-bold tracking-wide">
+        <Link to="/" className="text-3xl font-bold tracking-wide">
           Farmácia OLR
-        </h1>
+        </Link>
 
         <div className="flex gap-6 font-semibold">
 
-          <p className="hover:text-[#dcffff] duration-200 cursor-pointer">
+          <Link
+            to="/"
+            className="hover:text-[#dcffff] duration-200 cursor-pointer"
+          >
             Home
-          </p>
+          </Link>
 
-          <p className="hover:text-[#dcffff] duration-200 cursor-pointer">
+          <Link
+            to="/categorias"
+            className="hover:text-[#dcffff] duration-200 cursor-pointer"
+          >
             Categorias
-          </p>
+          </Link>
 
         </div>
 

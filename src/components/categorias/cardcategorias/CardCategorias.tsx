@@ -1,18 +1,14 @@
+import { Link } from "react-router-dom"
 import type Categoria from "../../../models/Categoria"
-import DeletarCategoria from "../deletarcategoria/DeletarCategoria"
 
 interface CardCategoriasProps {
     categoria: Categoria
-    setCategoria: React.Dispatch<React.SetStateAction<Categoria>>
 }
 
-function CardCategorias({
-    categoria,
-    setCategoria
-}: CardCategoriasProps) {
+function CardCategorias({ categoria }: CardCategoriasProps) {
 
     return (
-        <div className="border-2 border-[#84b6f4] rounded-2xl overflow-hidden justify-between shadow-md">
+        <div className="border-2 border-[#84b6f4] rounded-2xl overflow-hidden shadow-md">
 
             <div className="p-6">
 
@@ -24,17 +20,23 @@ function CardCategorias({
                     {categoria.descricao}
                 </p>
 
-                <div className="flex gap-4 justify-end mt-4">
+                <div className="flex gap-4 justify-end mt-6">
 
-                    <button
-                        onClick={() => setCategoria(categoria)}
+                    <Link
+                        to={`/editarcategoria/${categoria.id}`}
                         className="bg-yellow-500 hover:bg-yellow-600
                         text-white font-bold py-2 px-4 rounded-lg duration-200"
                     >
                         Editar
-                    </button>
+                    </Link>
 
-                    <DeletarCategoria categoria={categoria} />
+                    <Link
+                        to={`/deletarcategoria/${categoria.id}`}
+                        className="bg-red-500 hover:bg-red-700
+                        text-white font-bold py-2 px-4 rounded-lg duration-200"
+                    >
+                        Deletar
+                    </Link>
 
                 </div>
 

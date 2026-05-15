@@ -1,61 +1,56 @@
+import { useEffect, useState } from "react"
 import type { ChangeEvent } from "react"
+import { useNavigate, useParams } from "react-router-dom"
+
 import type Categoria from "../../../models/Categoria"
-import { atualizar, cadastrar } from "../../../services/Service"
+import { atualizar, cadastrar, consultar } from "../../../services/Service"
 
-interface FormularioCategoriaProps {
-    categoria: Categoria
-    setCategoria: React.Dispatch<React.SetStateAction<Categoria>>
-}
+function FormularioCategoria() {
 
-function FormularioCategoria({
-    categoria,
-    setCategoria
-}: FormularioCategoriaProps) {
+    const navigate = useNavigate()
+    const { id } = useParams<{ id: string }>()
+
+    const [categoria, setCategoria] = useState<Categoria>({
+        id: 0,
+        nome: '',
+        descricao: ''
+    })
+
+    async function buscarCategoriaPorId(id: string) {
+        await consultar(`/categorias/${id}`, setCategoria)
+    }
+
+    useEffect(() => {
+        if (id !== undefined) {
+            buscarCategoriaPorId(id)
+        }
+    }, [id])
 
     function atualizarEstado(e: ChangeEvent<HTMLInputElement>) {
-
         setCategoria({
             ...categoria,
             [e.target.name]: e.target.value
         })
-
     }
 
     async function gerarNovaCategoria(e: ChangeEvent<HTMLFormElement>) {
-
         e.preventDefault()
 
         try {
-
-            if (categoria.id === 0) {
-
-                await cadastrar('/categorias', categoria, setCategoria)
-
-                alert('Categoria cadastrada com sucesso!')
-
-            } else {
-
-                await atualizar(`/categorias/${categoria.id}`, categoria, setCategoria)
-
+            if (id !== undefined) {
+                await atualizar(`/categorias/${id}`, categoria, setCategoria)
                 alert('Categoria atualizada com sucesso!')
-
+            } else {
+                await cadastrar('/categorias', categoria, setCategoria)
+                alert('Categoria cadastrada com sucesso!')
             }
+
+            navigate('/categorias')
 
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
         } catch (error) {
-
             alert('Erro ao salvar categoria')
-
         }
-
-        setCategoria({
-            id: 0,
-            nome: '',
-            descricao: ''
-        })
-
-        window.location.reload()
-
     }
 
     return (
@@ -67,13 +62,10 @@ function FormularioCategoria({
             >
 
                 <h2 className="text-3xl text-center font-bold text-[#5086c1]">
-
-                    {categoria.id !== 0 ? 'Editar Categoria' : 'Cadastrar Categoria'}
-
+                    {id !== undefined ? 'Editar Categoria' : 'Cadastrar Categoria'}
                 </h2>
 
                 <div className="flex flex-col gap-2">
-
                     <label htmlFor="nome">Nome da Categoria</label>
 
                     <input
@@ -86,11 +78,9 @@ function FormularioCategoria({
                             atualizarEstado(e)
                         }
                     />
-
                 </div>
 
                 <div className="flex flex-col gap-2">
-
                     <label htmlFor="descricao">Descrição</label>
 
                     <input
@@ -103,7 +93,6 @@ function FormularioCategoria({
                             atualizarEstado(e)
                         }
                     />
-
                 </div>
 
                 <button
@@ -111,9 +100,7 @@ function FormularioCategoria({
                     hover:bg-[#6a9eda] py-2 px-6 font-semibold"
                     type="submit"
                 >
-
-                    {categoria.id !== 0 ? 'Atualizar' : 'Cadastrar'}
-
+                    {id !== undefined ? 'Atualizar' : 'Cadastrar'}
                 </button>
 
             </form>
